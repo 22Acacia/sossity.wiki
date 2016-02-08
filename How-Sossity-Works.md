@@ -1,0 +1,1 @@
+## How Sossity creates cluster resources
