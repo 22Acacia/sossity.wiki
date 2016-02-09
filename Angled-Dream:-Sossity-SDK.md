@@ -76,8 +76,11 @@ Sossity automatically creates a file `Sink` for all error queues, so you can exa
 
 ### Package
 
+To create a package for local simulation/testing, execute `mvn package`. This uses the standard Maven components for compiling and bundling the pipeline. It creates a file in `targets/` with the name `artifactid-version-standalone.jar` -- you will always want to use the `standalone` since that has all the dependencies inside the .jar file. 
+
 ### Deployment
 
+All deployment is handled by Sossity. Reference its `README`. 
 
 ### Execution
 
