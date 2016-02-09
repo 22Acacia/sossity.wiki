@@ -7,6 +7,8 @@ Angled-Dream is the Sossity SDK. It serves several primary purposes:
   * Provide a way to load Pipelines (a Cloud Dataflow task connected to PubSubs) at run-time. 
   * Provide a universal interface for Pipelines, so they can be run outside CDF (e.g., for the Simulator)
 
+_Taxonomy note: a Pipeline is a series of transformations in a single Cloud Dataflow job. A Flow is a series of Pipelines connected by PubSub queues._
+
 (workflow diagram)
 
 Note: all this information applies for both Java and Python -- because the Python example is still run inside the JVM using Jython. 
@@ -26,7 +28,7 @@ Cloud Dataflow uses `Tags` as a way to categorize output. See https://cloud.goog
 
 If the output is a BigQuery table instead of another PubSub, Angled-Dream processes the options (like the table schema) to make a Cloud Dataflow task writing to BigQuery. Even though a BigQuery output is a `sink` in Sossity, internally it is a Cloud Dataflow task. 
 
-Finally, the pipeline is pushed off to Google for processing with `pipeline.run`. 
+Finally, the pipeline is pushed off to Google for processing with `pipeline.run()`. 
 
 
 ### SDK
@@ -49,16 +51,28 @@ It is simple to implement a transformation and build a pipeline:
 1. Implement `getOrderedTransforms` and return a `List<AbstractTransform>`, which is an in-order list of the transformations to be applied. 
 1. Make sure the above classes are in a unique package (like `com.22acacia.clickstreamtransform`).
 1. Edit `pom.xml` to have the desired `artifactID`, `groupID`, and `version`, along with any other maven dependencies or plugins. 
-
+1. Angled-Dream catches any thrown exceptions and outputs them to the `errorPipeline`. 
 
 ### Input and Outputs
 
-_Angled-Dream expects Strings (usually JSON) as inputs and outputs._ This is because many tools and APIs could subscribe to a pipeline, and they need a standardized form of communication. A possible future improvement is a schema registry. 
+_Angled-Dream expects Strings (usually JSON) as inputs and outputs._ This is because many tools and APIs could subscribe to a pipeline, and they need a standardized form of communication. A possible future improvement is a schema registry. Data is produced and consumed to PubSub in `Base64` encoding. 
+
+From the CLI, AD expects a single input PubSub, and can handle multiple output PubSubs. This keeps routing logic simple (at the cost of duplicate data  -- this overhead is relatively low). It also enables any other pipelines to subscribe to an existing Pipeline, and trust that it is getting the full data stream. Each Pipeline has a 
+
+A Pipeline can also output to BigQuery. 
 
 
 ### Error Handling
 
-Angled-Dream treats errors as first-class data: they are output to queues like any other data in the system, and can be processed by pipelines themselves. 
+If any Exception (user-generated or internal) is thrown, AD catches it and outputs to the `errorPipeline` Tag. 
+
+The error JSON format is: `{resource_hash, resource:{original data}, id, timestamp, error, errortimestamp}`
+
+Angled-Dream treats errors as first-class data: they are output to queues like any other data in the system, and can be processed by pipelines themselves. Internally, the error pipeline name is derived from the pipeline name, such as `sink3bts-to-sink3bts-error`.
+
+Unconsumed errors remain in a Pipeline for 7 days, as per the PubSub specifications. You can use Sossity to create a pipeline for this (see Sossity documentation). 
+
+Sossity automatically creates a file `Sink` for all error queues, so you can examine the errors at will, or use a batch job to re-process the data. 
 
 ### Package
 
