@@ -9,7 +9,8 @@ Angled-Dream is the Sossity SDK. It serves several primary purposes:
 
 _Taxonomy note: a Pipeline is a series of transformations in a single Cloud Dataflow job. A Flow is a series of Pipelines connected by PubSub queues._
 
-(workflow diagram)
+![Angled-dream workflow](https://github.com/22Acacia/sossity/blob/master/doc/angled-dream-workflow.png)
+[Chart](https://www.lucidchart.com/invitations/accept/b99529be-d002-44b4-97e0-5ac0824197e2)
 
 Note: all this information applies for both Java and Python -- because the Python example is still run inside the JVM using Jython. 
 
@@ -35,7 +36,7 @@ Finally, the pipeline is pushed off to Google for processing with `pipeline.run(
 
 Angled-Dream simplifies Cloud Dataflow development by using only two primary classes for pipeline transforms: `AbstractTransform` and `AbstractTransformComposer`. 
 
-(diagram here)
+See reference code: [Sossity Pipeline Sample](https://github.com/22Acacia/sossity-pipeline-java-sample)
 
 `AbstractTransform` extends the CDF class `DoFn<String,String>`, which describes a single transformation on a String, which then outputs a String.  Inside `processElement`, the `transform` is applied and 
 
