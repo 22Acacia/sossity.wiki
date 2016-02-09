@@ -77,7 +77,7 @@ Sossity automatically creates a file `Sink` for all error queues, so you can exa
 
 ### Package
 
-To create a package for local simulation/testing, execute `mvn package`. This uses the standard Maven components for compiling and bundling the pipeline. It creates a file in `targets/` with the name `artifactid-version-standalone.jar` -- you will always want to use the `standalone` since that has all the dependencies inside the .jar file. 
+To create a package for local simulation/testing, execute `mvn package`. This uses the standard Maven components for compiling and bundling the pipeline. It creates a file in `targets/` with the name `artifactid-version-standalone.jar` -- you will always want to use the `standalone` since that has all the dependencies inside the .jar file. Then use this jar file name in the Sossity config. 
 
 ### Deployment
 
@@ -85,6 +85,6 @@ All deployment is handled by Sossity. Reference its `README`.
 
 ### Execution
 
-AD and Cloud Dataflow finds all dependencies using Java Classpaths -- this is how transformations are handled at run-time. All depdencies are bundled in .jar files and provided on the command line (internally, using `java -cp`). See the AD `README` for more information. 
+AD and Cloud Dataflow finds all dependencies using Java Classpaths -- this is how transformations are handled at run-time. All dependencies are bundled in .jar files and provided on the command line (internally, using `java -cp`). See the AD `README` for more information. 
 
-AD can also run in standalone mode, for error repair or testing. You'll need to run it from the CLI, and then cancel the job using the Google Console or `gcloud` CLI tool. For more information, see the Angled-Dream README. 
+AD can also run in standalone mode, for error repair or testing. You'll need to run it from the CLI, and then cancel the job using the Google Console or `gcloud` CLI tool. For more information, see the Angled-Dream `README`. 
