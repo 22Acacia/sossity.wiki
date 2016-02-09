@@ -133,6 +133,8 @@ Pipelines are Cloud Dataflow jobs, with one PubSub input and multiple PubSub out
 
 ### :sources section
 
+*A source can only have one output, for reliability and performance at the REST endpoint. Use an identity pipeline to "fan-out" to multiple pipelines if needed*. 
+
 Sources are at the head of a Pipeline flow -- currently they are autoscaling REST endpoints backed by Google App Engine.
 
 `{"source_name" {...}}` - source name. used throughout config. Can only contain [a-z, -, A-Z, 0-9]. Don't actually use the word "source_name". 
