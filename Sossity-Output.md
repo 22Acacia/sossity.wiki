@@ -8,7 +8,9 @@ Note: this needs to be well-formatted JSON, so everything is enclosed in `{}`
 
 *NEVER EDIT THIS FILE* 
 
-## Example demo.tf.json
+## Terraform sections
+
+Full demo file at end. 
 
 ### provider
 
@@ -16,9 +18,9 @@ Note: this needs to be well-formatted JSON, so everything is enclosed in `{}`
 {
   "provider" : {
     "google" : { "credentials":"","project":"","region":""},
-     "googlecli": {},
-     "googleappengine": {},
-     "googlebigquery" : {}}}
+    "googlecli": {},
+    "googleappengine": {},
+    "googlebigquery" : {}}}
 ```
 
 Google Cloud credentials and configuration for different resource types. `google` uses the standard Google Terraform module. `googlecli` uses a built module for the `gcloud` CLI command. `googleappengine` uses the App Engine API. `googlebigquery` uses the BigQuery Go library. 
@@ -26,6 +28,17 @@ Google Cloud credentials and configuration for different resource types. `google
 
 ### resources : google_pubsub_topic
 
+```json
+ "google_pubsub_topic" : {
+      "topic-name" : {
+        "name" : ""}
+```
+
+`"google_pubsub_topic"` - Terraform resource type
+
+`"topic-name:{}` - internal Pubsub Topic name, same as ... 
+
+`{"name" :"topic-name"}` - Pubsub Topic name on Google
 
 ## Full Example
 
