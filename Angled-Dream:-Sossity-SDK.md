@@ -14,9 +14,33 @@ _Taxonomy note: a Pipeline is a series of transformations in a single Cloud Data
 
 Note: all this information applies for both Java and Python -- because the Python example is still run inside the JVM using Jython. 
 
-### Main.java
+## Maven Artifact
 
-AD does this by heavy command line configuration in `Main.java` (see README). All arguments necessary for inputs and outputs of data, as well as machine configuration and more, are handled by the CLI. These arguments are implemented as interfaces, automatically parsed by Google's internal dependency injection handler. An example is `PipelineComposerOptions.java`. 
+Angled-Dream is a dependency for all pipelines run on Sossity. 
+
+Add the repository to pom.xml: 
+
+    <repositories>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
+    </repositories>
+    
+
+And the dependency:
+
+        <dependency>
+            <groupId>com.github.22Acacia</groupId>
+            <artifactId>angled-dream</artifactId>
+            <version>-SNAPSHOT</version>
+        </dependency>
+
+
+
+### Workflow
+
+AD uses heavy command line configuration in `Main.java` (see README). All arguments necessary for inputs and outputs of data, as well as machine configuration and more, are handled by the CLI. These arguments are implemented as interfaces, automatically parsed by Google's internal dependency injection handler. An example is `PipelineComposerOptions.java`. 
 
 After parsing options, `Main.java` then constructs a `Pipeline`, configures its input, applies the data transformations, and configures the one-or-more outputs. You can think of a Pipeline as performing `f(x) -> y`.
 
