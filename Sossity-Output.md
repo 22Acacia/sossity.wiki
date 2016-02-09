@@ -2,7 +2,8 @@
 
 Sossity's main purpose is to create a `.tf.json` (Terraform) file of all the necessary cloud resources, *and*, essential, which resources depend on each other. This guarantees that a cluster will always have end-to-end paths when built, and not lose messages. This file is then read by `terraform apply` on the CircleCI node, which uses it to build the resources. 
 
-Many of these resources are identically named to the `config.clj` items. 
+Many of these resources are identically named to the `config.clj` items. This document only highlights when the TF representation is significantly different. See [Sossity Config File](https://github.com/22Acacia/sossity/wiki/Sossity-Config-File-Formats).
+
 
 Note: this needs to be well-formatted JSON, so everything is enclosed in `{}`
 
@@ -151,7 +152,7 @@ Represents a Source: App Engine REST endpoint
 
 ### resource: google_storage_bucket
 
-Represents a Google Cloud Storagebucket
+Represents a Google Cloud Storage bucket
 
 ```json
     "google_storage_bucket" : {
@@ -168,6 +169,21 @@ Represents a Google Cloud Storagebucket
 `force_destroy`: if true, do not delete if terraform resource deleted
 
 `location`: bucket region: usually EU, US-WEST, etc
+
+
+### resource: googlecli_dataflow
+
+Represents a Google Cloud Dataflow resource. Exact translation of config variables, see [Sossity Config File](https://github.com/22Acacia/sossity/wiki/Sossity-Config-File-Formats).
+
+
+### resource: googlebigquery_dataset
+
+Represents a Big Query dataset resource. Exact translation of config variables, see [Sossity Config File](https://github.com/22Acacia/sossity/wiki/Sossity-Config-File-Formats).
+
+
+### resource: googlebigquery_table
+
+Represents a Big Query table resource. Exact translation of config variables, see [Sossity Config File](https://github.com/22Acacia/sossity/wiki/Sossity-Config-File-Formats).
 
 
 
