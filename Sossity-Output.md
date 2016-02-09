@@ -12,6 +12,11 @@ Note: this needs to be well-formatted JSON, so everything is enclosed in `{}`
 
 Full demo file at end. 
 
+### Universal/Standard:
+
+`"depends_on":[]` -- an array of terraform resource names which this resource depends on. Terraform builds these in the order of dependency, so there are no 'orphan' resources. 
+
+
 ### provider
 
 ```json
