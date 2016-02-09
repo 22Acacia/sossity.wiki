@@ -19,6 +19,8 @@ Note: there is a bug in the Cloud Dataflow SDK that doesn't allow us to use `buc
              :remote-libs-path          "/usr/local/lib"
              :sink-resource-version "1"
              :source-resource-version "1"
+             :appengine-gstoragekey "hxtest-1.0-SNAPSHOT"
+             :default-sink-docker-image "gcr.io/hx-test/store-sink"
              :error-buckets             false
              :system-jar-info {:angleddream {:name "angleddream-bundled-0.1-ALPHA.jar"
                                              :pail "build-artifacts-public-eu"
@@ -81,6 +83,11 @@ General Sossity configuration.
 `:error-buckets` - automatically create sinks and file buckets to capture all data from error pipelines. Each sink is a small GCE node.
 
 `:system-jar-info` - name, bucket, and key for angleddream and sossity in Google Cloud Storage
+
+`:appengine-gstoragekey` - Google Storage key where the source (App Engine) jar resides
+
+`:default-sink-docker-image` - default docker image to use for the sinks
+
 
 ### :cluster section
 
