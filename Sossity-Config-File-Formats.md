@@ -8,6 +8,8 @@ The file is in (Clojure map object format)[] for easy readability and editabilit
 
 Multiple config.clj files can be given on the Sossity command line, usually consisting of the `:pipelines`,`:sources`,`:sinks`, and `:edges` sections. Sossity merges these sections. See Sossity readme for more information. 
 
+Note: there is a bug in the Cloud Dataflow SDK that doesn't allow us to use `bucket` to describe where jar files are stored, so instead we use the work `pail`.
+
 ### Example
 
 config.clj
@@ -78,3 +80,48 @@ testconfig.clj
  :sources   {"testendpoint" {:test-input "test-data/testendpoint.json"}
              "orion"        {:test-input "test-data/orion.json"}}}}
 ```
+
+### :config section
+
+General Sossity configuration.
+
+`:remote-composer-classpath`- path to angleddream on Sossity CircleCI node. Rarely changes. 
+
+`:remote-libs-path` - path on Sossity CircleCI node where Pipeline jars are compiled to. Rarely changes. 
+
+`:sink-resource-version` - Rarely needed. Increment this to force a re-deploy of all sink containers in Terraform. This is a bit of a hack to get around the fact that we can't easily detect when a new Docker image (the file sinks are docker images) is written to the repository. 
+
+`:source-resource-version` - see above, but for the App Engine REST endpoints for ingestion. 
+
+`:error-buckets` - automatically create sinks and file buckets to capture all data from error pipelines. Each sink is a small GCE node.
+
+`:system-jar-info` - name, bucket, and key for angleddream and sossity in Google Cloud Storage
+
+### :cluster section
+
+Kubernetes cluster configuration. Used for sinks right now. 
+
+`:name` - Kubernetes cluster name. 
+
+`:initial-node-count` - number of physical machines in Kubernetes cluster
+
+`:master_auth {:username :password}` Kubernetes master authentication info --rarely used
+
+`:node_config {:oauth_scopes}`: OAuth scopes for cluster nodes. Should never change. 
+
+`:node_config {:machine_type}`: GCE instance type for nodes. 
+
+
+### :opts section
+
+Command line options passed to every Angled-Dream/Cloud Dataflow job. Capitalization matters. 
+
+`:maxNumWorkers` - maximum number of workers per pipeline. 
+
+`:numWorkers` - initial number of workers per pipeline. 
+
+`:zone` - GCE zone for workers
+
+`:workerMachineType` - GCE instance type
+
+`:stagingLocation` - where intermediate jars and files are stored for every cloud dataflow job. Needs to be in same region as compute nodes. 
