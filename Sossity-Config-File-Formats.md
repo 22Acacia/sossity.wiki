@@ -115,7 +115,7 @@ Command line options passed to every Angled-Dream/Cloud Dataflow job. Capitaliza
 
 Provides Google account information. 
 
-`:credentials" - path to credentials on CircleCI node. Should rarely change.
+`:credentials` - path to credentials on CircleCI node. Should rarely change.
  
 `:project` *VERY IMPORTANT* - Google Cloud project (where everything resides)
 
@@ -124,9 +124,12 @@ Provides Google account information.
 Pipelines are Cloud Dataflow jobs, with one PubSub input and multiple PubSub outputs. 
 
 `{"pipeline_name" {...}}` - pipeline name. used throughout config. Can only contain [a-z, -, A-Z, 0-9]. Don't actually use the word "pipeline_name". 
+
 `:transform-jar` - name of jar file compiled using the angled-dream SDK. 
+
 `:pail` - Google Cloud Storage bucket of compiled jar
-`:key` - key to GCS jar path
+
+`:key` - key to GCS path containing jar file
 
 ### :sources section
 
@@ -134,9 +137,36 @@ Sources are at the head of a Pipeline flow -- currently they are autoscaling RES
 
 `{"source_name" {...}}` - source name. used throughout config. Can only contain [a-z, -, A-Z, 0-9]. Don't actually use the word "source_name". 
 
+`:type` - source type, right now only `gae` for Google App Engine.
+
+### :sinks section
+
+Sinks are at the tail of a Pipeline flow -- usually powered by a program on a Kubernetes container which consumes the PubSub and outputs somewhere. 
+
+`{"sink_name" {...}}` - sink name. used throughout config. Can only contain [a-z, -, A-Z, 0-9]. Don't actually use the word "sink_name"
+
+`:type` - sink type. Can only be `gcs` (Google Cloud Storage) or `bq` (BigQuery) currently. 
+
+`:bucket` - Google Cloud Storage bucket to output JSON to. 
+
+`:bigQueryDataset` - BigQuery Dataset destination
+
+`:bigQueryTable` - BigQuery table destination
+
+`:bigQuerySchema` - CircleCI path and file to BigQuery schema. Should be in same GitHub repo as `config.clj`. 
+
+### :edges section
+
+Edges describe how sources, pipelines, and sinks move data to each other. Sossity takes care of the dependencies and resources. 
+
+`:origin` - data origin -- can be a name of a `pipeline` or `source`. Only one origin per pipeline/source.
+
+`:targets[]` - vector of target pipelines or sinks. One origin can have many targets. 
 
 
 ## testconfig.clj
+
+This file is for the Sossity Simulator only. It provides local information about pipeline jars and other test data. 
 
 ```clojure
 
@@ -151,5 +181,16 @@ Sources are at the head of a Pipeline flow -- currently they are autoscaling RES
              "orion"        {:test-input "test-data/orion.json"}}}}
 ```
 
+### :config
 
+`:config :test-output` - directory (absolute or relative) to output test result JSON to
 
+### :pipelines
+
+`:local-jar-path` - local location of a pipeline's jar file
+
+`:composer-class` - name of class in jar file which implements `AbstractTransformComposer`. There should be only one. 
+
+### :sources
+
+`:test-input` - path to file containing well-formatted JSON (meaning all objects contained within a `[]` array), to simulate input to named source
