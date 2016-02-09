@@ -4,7 +4,7 @@ The Sossity file format is the heart of the pipelines: it describes how data get
 
 There are two files: `config.clj` and `test_config.clj` (for simulation only). 
 
-The file is in (Clojure map object format)[] for easy readability and editability. 
+The file is in Clojure map object format for easy readability and editability. 
 
 Multiple config.clj files can be given on the Sossity command line, usually consisting of the `:pipelines`,`:sources`,`:sinks`, and `:edges` sections. Sossity merges these sections. See Sossity readme for more information. 
 
