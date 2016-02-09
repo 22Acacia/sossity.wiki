@@ -63,3 +63,18 @@ config.clj
              {:origin "orionbqfilter" :targets ["orionbq"]}]}
 
 ```
+
+testconfig.clj
+
+```clojure
+
+{:config    {:test-output "testoutput/"}
+ :pipelines {"testpipeline"      {:local-jar-path "target/"
+                                  :composer-class "com.acacia.identitypipeline"}
+             "orionidentitypipe" {:local-jar-path "target/"
+                                  :composer-class "com.acacia.identitypipeline"}
+             "orionbqfilter"     {:local-jar-path "target/"
+                                  :composer-class "com.acacia.samples.oriontransform"}}
+ :sources   {"testendpoint" {:test-input "test-data/testendpoint.json"}
+             "orion"        {:test-input "test-data/orion.json"}}}}
+```
