@@ -37,6 +37,8 @@ And the dependency:
         </dependency>
 
 
+Note: there is a bug in IntelliJ that shows this dependency as broken in `pom.xml`, with a red squiggly line. It is not. To fix, do a `mvn package` from the command line. 
+
 
 ### Workflow
 
