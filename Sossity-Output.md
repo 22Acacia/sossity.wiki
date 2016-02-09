@@ -1,4 +1,340 @@
 # Sossity Terraform Output
 
-Sossity creates a .tf.json (Terraform) file of all the necessary cloud resources, *and*, essential, which resources depend on each other. This guarantees that a cluster will always have end-to-end paths when built, and not lose messages. This file is then read by `terraform apply` on the CircleCI node. 
+Sossity's main purpose is to create a `.tf.json` (Terraform) file of all the necessary cloud resources, *and*, essential, which resources depend on each other. This guarantees that a cluster will always have end-to-end paths when built, and not lose messages. This file is then read by `terraform apply` on the CircleCI node, which uses it to build the resources. 
 
+Many of these resources are identically named to the `config.clj` items. 
+
+Note: this needs to be well-formatted JSON, so everything is enclosed in `{}`
+
+*NEVER EDIT THIS FILE* 
+
+## Example demo.tf.json
+
+### provider
+
+```json
+{
+  "provider" : {
+    "google" : { "credentials":"","project":"","region":""},
+     "googlecli": {},
+     "googleappengine": {},
+     "googlebigquery" : {}}}
+```
+
+Google Cloud credentials and configuration for different resource types. `google` uses the standard Google Terraform module. `googlecli` uses a built module for the `gcloud` CLI command. `googleappengine` uses the App Engine API. `googlebigquery` uses the BigQuery Go library. 
+
+
+### resources : google_pubsub_topic
+
+
+## Full Example
+
+```json
+{
+  "provider" : {
+    "google" : {
+      "credentials" : "${file(\"/home/ubuntu/demo-config/account.json\")}",
+      "project" : "hx-test",
+      "region" : "europe-west1-c"
+    },
+    "googlecli" : {
+      "credentials" : "${file(\"/home/ubuntu/demo-config/account.json\")}",
+      "project" : "hx-test",
+      "region" : "europe-west1-c"
+    },
+    "googleappengine" : {
+      "credentials" : "${file(\"/home/ubuntu/demo-config/account.json\")}",
+      "project" : "hx-test",
+      "region" : "europe-west1-c"
+    },
+    "googlebigquery" : {
+      "credentials" : "${file(\"/home/ubuntu/demo-config/account.json\")}",
+      "project" : "hx-test",
+      "region" : "europe-west1-c"
+    }
+  },
+  "resource" : {
+    "google_pubsub_topic" : {
+      "testendpoint-to-testpipeline" : {
+        "name" : "testendpoint-to-testpipeline"
+      },
+      "orionbq-to-orionbq-error" : {
+        "name" : "orionbq-to-orionbq-error"
+      },
+      "testpipeline-to-testsink" : {
+        "name" : "testpipeline-to-testsink"
+      },
+      "orionsink-to-orionsink-error" : {
+        "name" : "orionsink-to-orionsink-error"
+      },
+      "testsink-to-testsink-error" : {
+        "name" : "testsink-to-testsink-error"
+      },
+      "orionidentitypipe-to-orionsink" : {
+        "name" : "orionidentitypipe-to-orionsink"
+      },
+      "orionbqfilter-to-orionbq" : {
+        "name" : "orionbqfilter-to-orionbq"
+      },
+      "orion-to-orionidentitypipe" : {
+        "name" : "orion-to-orionidentitypipe"
+      },
+      "orionbqfilter-to-orionbqfilter-error" : {
+        "name" : "orionbqfilter-to-orionbqfilter-error"
+      },
+      "testpipeline-to-testpipeline-error" : {
+        "name" : "testpipeline-to-testpipeline-error"
+      },
+      "orion-to-orionbqfilter" : {
+        "name" : "orion-to-orionbqfilter"
+      },
+      "orionidentitypipe-to-orionidentitypipe-error" : {
+        "name" : "orionidentitypipe-to-orionidentitypipe-error"
+      }
+    },
+    "google_pubsub_subscription" : {
+      "orionidentitypipe-to-orionsink_sub" : {
+        "name" : "orionidentitypipe-to-orionsink_sub",
+        "topic" : "orionidentitypipe-to-orionsink",
+        "depends_on" : [ "google_pubsub_topic.orionidentitypipe-to-orionsink" ]
+      },
+      "orionidentitypipe-to-orionidentitypipe-error_sub" : {
+        "name" : "orionidentitypipe-to-orionidentitypipe-error_sub",
+        "topic" : "orionidentitypipe-to-orionidentitypipe-error",
+        "depends_on" : [ "google_pubsub_topic.orionidentitypipe-to-orionidentitypipe-error" ]
+      },
+      "testsink-to-testsink-error_sub" : {
+        "name" : "testsink-to-testsink-error_sub",
+        "topic" : "testsink-to-testsink-error",
+        "depends_on" : [ "google_pubsub_topic.testsink-to-testsink-error" ]
+      },
+      "orionbq-to-orionbq-error_sub" : {
+        "name" : "orionbq-to-orionbq-error_sub",
+        "topic" : "orionbq-to-orionbq-error",
+        "depends_on" : [ "google_pubsub_topic.orionbq-to-orionbq-error" ]
+      },
+      "testpipeline-to-testpipeline-error_sub" : {
+        "name" : "testpipeline-to-testpipeline-error_sub",
+        "topic" : "testpipeline-to-testpipeline-error",
+        "depends_on" : [ "google_pubsub_topic.testpipeline-to-testpipeline-error" ]
+      },
+      "orionbqfilter-to-orionbqfilter-error_sub" : {
+        "name" : "orionbqfilter-to-orionbqfilter-error_sub",
+        "topic" : "orionbqfilter-to-orionbqfilter-error",
+        "depends_on" : [ "google_pubsub_topic.orionbqfilter-to-orionbqfilter-error" ]
+      },
+      "testpipeline-to-testsink_sub" : {
+        "name" : "testpipeline-to-testsink_sub",
+        "topic" : "testpipeline-to-testsink",
+        "depends_on" : [ "google_pubsub_topic.testpipeline-to-testsink" ]
+      },
+      "orionsink-to-orionsink-error_sub" : {
+        "name" : "orionsink-to-orionsink-error_sub",
+        "topic" : "orionsink-to-orionsink-error",
+        "depends_on" : [ "google_pubsub_topic.orionsink-to-orionsink-error" ]
+      }
+    },
+    "google_container_cluster" : {
+      "hx_fstack_cluster" : {
+        "name" : "hxhstack",
+        "initial_node_count" : 4,
+        "master_auth" : {
+          "username" : "hx",
+          "password" : "hstack"
+        },
+        "node_config" : {
+          "oauth_scopes" : [ "https://www.googleapis.com/auth/compute", "https://www.googleapis.com/auth/devstorage.read_only", "https://www.googleapis.com/auth/logging.write", "https://www.googleapis.com/auth/monitoring", "https://www.googleapis.com/auth/cloud-platform" ],
+          "machine_type" : "n1-standard-1"
+        },
+        "zone" : "europe-west1-c"
+      }
+    },
+    "googlecli_container_replica_controller" : {
+      "orionsink-sink" : {
+        "name" : "orionsink-sink",
+        "resource_version" : [ "1" ],
+        "docker_image" : "gcr.io/hx-test/store-sink",
+        "container_name" : "${google_container_cluster.hx_fstack_cluster.name}",
+        "zone" : "europe-west1-c",
+        "env_args" : {
+          "num_retries" : 3,
+          "batch_size" : 1000,
+          "proj_name" : "hx-test",
+          "sub_name" : "orionidentitypipe-to-orionsink_sub",
+          "bucket_name" : "orionsinkbucket"
+        }
+      },
+      "testsink-sink" : {
+        "name" : "testsink-sink",
+        "resource_version" : [ "1" ],
+        "docker_image" : "gcr.io/hx-test/store-sink",
+        "container_name" : "${google_container_cluster.hx_fstack_cluster.name}",
+        "zone" : "europe-west1-c",
+        "env_args" : {
+          "num_retries" : 3,
+          "batch_size" : 1000,
+          "proj_name" : "hx-test",
+          "sub_name" : "testpipeline-to-testsink_sub",
+          "bucket_name" : "testsink-bucket"
+        }
+      }
+    },
+    "googleappengine_app" : {
+      "testendpoint" : {
+        "moduleName" : "testendpoint",
+        "version" : "init",
+        "gstorageKey" : "hxtest-1.0-SNAPSHOT",
+        "resource_version" : [ "1" ],
+        "gstorageBucket" : "build-artifacts-public-eu",
+        "scaling" : {
+          "minIdleInstances" : 1,
+          "maxIdleInstances" : 1,
+          "minPendingLatency" : "3s",
+          "maxPendingLatency" : "6s"
+        },
+        "topicName" : "projects/hx-test/topics/testendpoint-to-testpipeline"
+      },
+      "orion" : {
+        "moduleName" : "orion",
+        "version" : "init",
+        "gstorageKey" : "hxtest-1.0-SNAPSHOT",
+        "resource_version" : [ "1" ],
+        "gstorageBucket" : "build-artifacts-public-eu",
+        "scaling" : {
+          "minIdleInstances" : 1,
+          "maxIdleInstances" : 1,
+          "minPendingLatency" : "3s",
+          "maxPendingLatency" : "6s"
+        },
+        "topicName" : "projects/hx-test/topics/orion-to-orionbqfilter"
+      }
+    },
+    "google_storage_bucket" : {
+      "orionsinkbucket" : {
+        "name" : "orionsinkbucket",
+        "force_destroy" : true,
+        "location" : "EU"
+      },
+      "orionidentitypipe-error" : {
+        "name" : "orionidentitypipe-error",
+        "force_destroy" : true,
+        "location" : "EU"
+      },
+      "testsink-error" : {
+        "name" : "testsink-error",
+        "force_destroy" : true,
+        "location" : "EU"
+      },
+      "orionbq-error" : {
+        "name" : "orionbq-error",
+        "force_destroy" : true,
+        "location" : "EU"
+      },
+      "testpipeline-error" : {
+        "name" : "testpipeline-error",
+        "force_destroy" : true,
+        "location" : "EU"
+      },
+      "orionbqfilter-error" : {
+        "name" : "orionbqfilter-error",
+        "force_destroy" : true,
+        "location" : "EU"
+      },
+      "testsink-bucket" : {
+        "name" : "testsink-bucket",
+        "force_destroy" : true,
+        "location" : "EU"
+      },
+      "orionsink-error" : {
+        "name" : "orionsink-error",
+        "force_destroy" : true,
+        "location" : "EU"
+      }
+    },
+    "googlecli_dataflow" : {
+      "orionbq" : {
+        "name" : "orionbq",
+        "classpath" : "/usr/local/lib/angleddream-bundled-0.1-ALPHA.jar",
+        "class" : "com.acacia.angleddream.Main",
+        "depends_on" : [ "googlecli_dataflow.orionbqfilter", "google_pubsub_topic.orionbq-to-orionbq-error", "google_pubsub_topic.orionbqfilter-to-orionbq" ],
+        "optional_args" : {
+          "stagingLocation" : "gs://hx-test/staging-eu",
+          "zone" : "europe-west1-c",
+          "workerMachineType" : "n1-standard-1",
+          "bigQueryTable" : "hx_orion",
+          "errorPipelineName" : "projects/hx-test/topics/orionbq-to-orionbq-error",
+          "bigQueryDataset" : "hx_orion_staging",
+          "pubsubTopic" : "projects/hx-test/topics/orionbqfilter-to-orionbq",
+          "numWorkers" : "1",
+          "bigQuerySchema" : "/home/ubuntu/demo-config/orion.json",
+          "pipelineName" : "orionbq",
+          "maxNumWorkers" : "1"
+        }
+      },
+      "orionbqfilter" : {
+        "name" : "orionbqfilter",
+        "classpath" : "/usr/local/lib/angleddream-bundled-0.1-ALPHA.jar:/usr/local/lib/orion-transform-0.1-ALPHA.jar",
+        "class" : "com.acacia.angleddream.Main",
+        "depends_on" : [ "google_pubsub_topic.orionbqfilter-to-orionbq", "googleappengine_app.orion", "google_pubsub_topic.orionbqfilter-to-orionbqfilter-error", "google_pubsub_topic.orion-to-orionbqfilter" ],
+        "optional_args" : {
+          "pubsubTopic" : "projects/hx-test/topics/orion-to-orionbqfilter",
+          "pipelineName" : "orionbqfilter",
+          "errorPipelineName" : "projects/hx-test/topics/orionbqfilter-to-orionbqfilter-error",
+          "outputTopics" : "projects/hx-test/topics/orionbqfilter-to-orionbq",
+          "maxNumWorkers" : "1",
+          "numWorkers" : "1",
+          "zone" : "europe-west1-c",
+          "workerMachineType" : "n1-standard-1",
+          "stagingLocation" : "gs://hx-test/staging-eu"
+        }
+      },
+      "orionidentitypipe" : {
+        "name" : "orionidentitypipe",
+        "classpath" : "/usr/local/lib/angleddream-bundled-0.1-ALPHA.jar:/usr/local/lib/identitypipeline-0.1-ALPHA.jar",
+        "class" : "com.acacia.angleddream.Main",
+        "depends_on" : [ "google_pubsub_topic.orionidentitypipe-to-orionsink", "googleappengine_app.orion", "google_pubsub_topic.orionidentitypipe-to-orionidentitypipe-error", "google_pubsub_topic.orion-to-orionidentitypipe" ],
+        "optional_args" : {
+          "pubsubTopic" : "projects/hx-test/topics/orion-to-orionidentitypipe",
+          "pipelineName" : "orionidentitypipe",
+          "errorPipelineName" : "projects/hx-test/topics/orionidentitypipe-to-orionidentitypipe-error",
+          "outputTopics" : "projects/hx-test/topics/orionidentitypipe-to-orionsink",
+          "maxNumWorkers" : "1",
+          "numWorkers" : "1",
+          "zone" : "europe-west1-c",
+          "workerMachineType" : "n1-standard-1",
+          "stagingLocation" : "gs://hx-test/staging-eu"
+        }
+      },
+      "testpipeline" : {
+        "name" : "testpipeline",
+        "classpath" : "/usr/local/lib/angleddream-bundled-0.1-ALPHA.jar:/usr/local/lib/identitypipeline-0.1-ALPHA.jar",
+        "class" : "com.acacia.angleddream.Main",
+        "depends_on" : [ "google_pubsub_topic.testpipeline-to-testsink", "googleappengine_app.testendpoint", "google_pubsub_topic.testpipeline-to-testpipeline-error", "google_pubsub_topic.testendpoint-to-testpipeline" ],
+        "optional_args" : {
+          "pubsubTopic" : "projects/hx-test/topics/testendpoint-to-testpipeline",
+          "pipelineName" : "testpipeline",
+          "errorPipelineName" : "projects/hx-test/topics/testpipeline-to-testpipeline-error",
+          "outputTopics" : "projects/hx-test/topics/testpipeline-to-testsink",
+          "maxNumWorkers" : "1",
+          "numWorkers" : "1",
+          "zone" : "europe-west1-c",
+          "workerMachineType" : "n1-standard-1",
+          "stagingLocation" : "gs://hx-test/staging-eu"
+        }
+      }
+    },
+    "googlebigquery_dataset" : {
+      "hx_orion_staging" : {
+        "datasetId" : "hx_orion_staging"
+      }
+    },
+    "googlebigquery_table" : {
+      "hx_orion" : {
+        "tableId" : "hx_orion",
+        "depends_on" : [ "googlebigquery_dataset.hx_orion_staging" ],
+        "datasetId" : "${googlebigquery_dataset.hx_orion_staging.datasetId}",
+        "schemaFile" : "/home/ubuntu/demo-config/orion.json"
+      }
+    }
+  }}
+```
