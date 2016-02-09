@@ -112,6 +112,65 @@ Represents a Docker container in the cluster.
 
 `bucket_name` - Cloud storage output bucket
 
+### resources: "googleappengine_app" 
+
+Represents a Source: App Engine REST endpoint
+
+
+```json
+    "googleappengine_app" : {
+      "module-name" : {
+        "moduleName" : "",
+        "version" : "init",
+        "gstorageKey" : "",
+        "resource_version" : [ "1" ],
+        "gstorageBucket" : "",
+        "scaling" : {
+          "minIdleInstances" : 1,
+          "maxIdleInstances" : 1,
+          "minPendingLatency" : "",
+          "maxPendingLatency" : ""
+        },
+        "topicName" : ""}
+```
+
+`module-name` - Internal module name, same as `moduleName`
+
+`modeuleName` - App Engine module name
+
+`version` - always 'init' so new deploys roll out over old ones
+
+`gstorageKey` - key for where Source Jar is stored
+
+`resource_version` - similar to Sink, increment to force new Source deploy
+
+`scaling` - various App Engine scaling settings, see App Engine documentation
+
+`topicName` - output Pubsub topic
+
+
+### resource: google_storage_bucket
+
+Represents a Google Cloud Storagebucket
+
+```json
+    "google_storage_bucket" : {
+      "bucket-name" : {
+        "name" : "",
+        "force_destroy" : true,
+        "location" : ""}
+```
+
+`bucket-name`: internal bucket name, same as `name`
+
+`name`: Google Cloud Storage bucket name
+
+`force_destroy`: if true, do not delete if terraform resource deleted
+
+`location`: bucket region: usually EU, US-WEST, etc
+
+
+
 ## Full Example
 
 ```json
