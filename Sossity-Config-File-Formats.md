@@ -1,4 +1,4 @@
-## File Format
+# File Format
 
 The Sossity file format is the heart of the pipelines: it describes how data gets into the system, which pipelines transform it, how pipelines communicate with each other, and where the data is output. 
 
@@ -8,11 +8,11 @@ The file is in (Clojure map object format)[] for easy readability and editabilit
 
 Multiple config.clj files can be given on the Sossity command line, usually consisting of the `:pipelines`,`:sources`,`:sinks`, and `:edges` sections. Sossity merges these sections. See Sossity readme for more information. 
 
-Note: there is a bug in the Cloud Dataflow SDK that doesn't allow us to use `bucket` to describe where jar files are stored, so instead we use the work `pail`.
+Note: there is a bug in the Cloud Dataflow SDK that doesn't allow us to use `bucket` to describe where jar files are stored, so instead we use the word `pail`.
 
-### Example
+# Example
 
-config.clj
+## config.clj
 
 ```clojure
 {:config    {:remote-composer-classpath "/usr/local/lib/angleddream-bundled-0.1-ALPHA.jar"
@@ -66,21 +66,6 @@ config.clj
 
 ```
 
-testconfig.clj
-
-```clojure
-
-{:config    {:test-output "testoutput/"}
- :pipelines {"testpipeline"      {:local-jar-path "target/"
-                                  :composer-class "com.acacia.identitypipeline"}
-             "orionidentitypipe" {:local-jar-path "target/"
-                                  :composer-class "com.acacia.identitypipeline"}
-             "orionbqfilter"     {:local-jar-path "target/"
-                                  :composer-class "com.acacia.samples.oriontransform"}}
- :sources   {"testendpoint" {:test-input "test-data/testendpoint.json"}
-             "orion"        {:test-input "test-data/orion.json"}}}}
-```
-
 ### :config section
 
 General Sossity configuration.
@@ -125,3 +110,46 @@ Command line options passed to every Angled-Dream/Cloud Dataflow job. Capitaliza
 `:workerMachineType` - GCE instance type
 
 `:stagingLocation` - where intermediate jars and files are stored for every cloud dataflow job. Needs to be in same region as compute nodes. 
+
+### :provider section
+
+Provides Google account information. 
+
+`:credentials" - path to credentials on CircleCI node. Should rarely change.
+ 
+`:project` *VERY IMPORTANT* - Google Cloud project (where everything resides)
+
+### :pipelines section
+
+Pipelines are Cloud Dataflow jobs, with one PubSub input and multiple PubSub outputs. 
+
+`{"pipeline_name" {...}}` - pipeline name. used throughout config. Can only contain [a-z, -, A-Z, 0-9]. Don't actually use the word "pipeline_name". 
+`:transform-jar` - name of jar file compiled using the angled-dream SDK. 
+`:pail` - Google Cloud Storage bucket of compiled jar
+`:key` - key to GCS jar path
+
+### :sources section
+
+Sources are at the head of a Pipeline flow -- currently they are autoscaling REST endpoints backed by Google App Engine.
+
+`{"source_name" {...}}` - source name. used throughout config. Can only contain [a-z, -, A-Z, 0-9]. Don't actually use the word "source_name". 
+
+
+
+## testconfig.clj
+
+```clojure
+
+{:config    {:test-output "testoutput/"}
+ :pipelines {"testpipeline"      {:local-jar-path "target/"
+                                  :composer-class "com.acacia.identitypipeline"}
+             "orionidentitypipe" {:local-jar-path "target/"
+                                  :composer-class "com.acacia.identitypipeline"}
+             "orionbqfilter"     {:local-jar-path "target/"
+                                  :composer-class "com.acacia.samples.oriontransform"}}
+ :sources   {"testendpoint" {:test-input "test-data/testendpoint.json"}
+             "orion"        {:test-input "test-data/orion.json"}}}}
+```
+
+
+
