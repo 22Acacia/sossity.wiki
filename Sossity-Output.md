@@ -33,17 +33,84 @@ Google Cloud credentials and configuration for different resource types. `google
 
 ### resources : google_pubsub_topic
 
+Represents a Pubsub Topic. 
+
 ```json
  "google_pubsub_topic" : {
       "topic-name" : {
-        "name" : ""}
+        "name" : ""}}
 ```
 
-`"google_pubsub_topic"` - Terraform resource type
+`google_pubsub_topic` - Terraform resource type
 
-`"topic-name:{}` - internal Pubsub Topic name, same as ... 
+`topic-name:{}` - internal Pubsub Topic name, same as ... 
 
 `{"name" :"topic-name"}` - Pubsub Topic name on Google
+
+### resources: google_pubsub_subscription
+
+Represents a single subscription to a Pubsub Topic. Currently used only by Sinks. (Dataflow jobs create their own subscriptions internally). 
+
+```json
+    "google_pubsub_subscription" : {
+      "sub-name" : {
+        "name" : "",
+        "topic" : ""}}
+```
+
+`sub-name` - internal name of subscription, always the topic postfixed with `_sub`
+
+`name`: Name of the subscription in Google. Same as `sub-name`. 
+
+`topic`: Name of the topic in Google. 
+
+### resources: google_container_cluster
+
+Represents a Kubernetes cluster. See `:cluster section` in the [Sossity Config File](https://github.com/22Acacia/sossity/wiki/Sossity-Config-File-Formats) for more information. 
+
+### resources: googlecli_container_replica_controller
+
+Represents a Docker container in the cluster.
+
+```json
+    "googlecli_container_replica_controller" : {
+      "sink-name" : {
+        "name" : "sink-name",
+        "resource_version" : [ "1" ],
+        "docker_image" : "",
+        "container_name" : "",
+        "zone" : "",
+        "env_args" : {
+          "num_retries" : 3,
+          "batch_size" : 1000,
+          "proj_name" : "",
+          "sub_name" : "",
+          "bucket_name" : ""}}
+```
+
+`sink-name` : internal resource name. same as Cloud resource name.
+
+`name`: same as `sink-name`
+
+`resource-version` - hardcoded in config.clj. Increment to force redeploy all Sources. 
+
+`docker-image` - Image in Google Docker repository
+
+`container_name` - same as cluster name
+
+`zone` - Instance region
+
+`env_args:{}` - Environment Variables passed to Docker container, read by Sink program. Can be anything.
+
+`num_retries` - how many times to re-try writing a row to Cloud Storage before failure
+
+`batch_size` - number of lines / file flushed to Cloud Storage
+
+`proj_name` - Google Cloud project
+
+`sub_name` - Pubsub Topic subscription
+
+`bucket_name` - Cloud storage output bucket
 
 ## Full Example
 
