@@ -1,0 +1,1 @@
+# How the Sossity Simulator works
