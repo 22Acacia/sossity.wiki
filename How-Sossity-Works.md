@@ -1,5 +1,7 @@
 # Sossity Overview
 
+See [Sossity Readme](https://github.com/22Acacia/sossity/blob/master/README.md) for command-line args.
+
 Sossity is the link between application code, stream processing, and cloud resources. Given a set of data sources, sinks, and pipelines in a config file, Sossity determines the dependencies and cloud resources necessary to execute the pipelines. It then creates a Terraform resource file that describes the individual cloud services to create. 
 
 Sossity is written in Clojure, because the language has succinct ways to transform and apply data structures -- especially graphs. 
@@ -12,8 +14,6 @@ Sossity follows several steps:
 1. Build dependency graph
 1. Verify dependency graph
 1. Output Terraform file
-
-See [Sossity Readme](https://github.com/22Acacia/sossity/blob/master/README.md) for command-line args.
 
 ## Check Config File
 
