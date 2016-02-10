@@ -8,8 +8,6 @@ Sossity is written in Clojure, because the language has succinct ways to transfo
 
 Sossity follows several steps: 
 
-(diagram here)
-
 1. Check config file for errors
 1. Build dependency graph
 1. Verify dependency graph
