@@ -17,8 +17,7 @@ See [Sossity Readme](https://github.com/22Acacia/sossity/blob/master/README.md) 
 
 ## Check Config File
 
-Sossity uses [Plumatic Schema](https://github.com/plumatic/schema) to define data structures for the config files (`config.clj` and `test_config.clj`). It applies the schema to the file, and notifies the user of any missing/misspelled/different fields. 
-
+Sossity uses [Plumatic Schema](https://github.com/plumatic/schema) to define data structures for the config files (`config.clj` and `test_config.clj`). It applies the schema to the file, and notifies the user of any missing/misspelled/different fields. There are also some "sanity checks", including making sure there are not multiple resources with the same name, etc. There are several checks at each stage of the planning process. 
 
 ## Build Dependency Graph
 
@@ -37,6 +36,8 @@ Sources are data ingestion points -- currently, only REST endpoints managed by A
 
 (workflow on how each resource is built and dependencies here).
 
+Sossity uses [Loom](https://github.com/aysylu/loom) as its graph library. 
+
 The steps that Sossity takes to create an entire Flow:
 
 1. Create graph nodes from `sources`, `sinks`, and `pipelines`. A node is an operation on data.
@@ -47,20 +48,29 @@ The steps that Sossity takes to create an entire Flow:
 1. Using metadata and connectivity, create Terraform resources in `terraform.tf.json` file. 
 
 
-## Create Graph Nodes
+### Create Graph Nodes
 
 Sossity looks at all `sources`, `sinks`, and `pipelines` and creates a `node` data structure for each one. 
 
-## Create Edges
+### Create Edges
 
-From the `edges` file, 
+From the `edges` config file entry, Sossity connects every `node` to its relatives using an `edge` data structure.
 
-## Annotate Nodes
+### Annotate Nodes
+
 
 ### Calculate Dependencies
 
 Because of the [transitive property](https://en.wikipedia.org/wiki/Transitive_relation), a resource only needs to know its own dependencies, because an in-order traversal of the graph will assure its relatives' dependencies are built as well. 
 
-# Error Handling 
+### Name Resources
+
+Sossity tries to follow a "Convention-over-Configuration"
+
+### Output Terraform File
+
+A large amount of the Sossity codebase is dedicated to translating the Dependency Graph into a Terraform file. To do this, the metadata for each node and edge is turned into a Terraform resource. For example, a Pipeline creates a Cloud Dataflow job, a Sink is turned into a Kubernetes Container, and a Source is turned into an App Engine Module. 
+
+## Error Handling 
 
 tbd
