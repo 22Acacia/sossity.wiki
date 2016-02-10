@@ -51,12 +51,12 @@ These apis can be enabled by browsing to the google developer console and going 
 
 #Domain Specific Projects:
 * pipeline projects: these are java and python projects that implement angled-dream and execute as cloud dataflow processes.  These are streaming business logic applications.  The full list of these projects is evolving as the business moves.  They have one required circle environment variable and three suggested ones.  Required environment variable:
-* * * ** GOOGLE_CREDENTIALS, json file saved from creating the service account
-** GSTORAGE_DEST_BUCKET, google storage bucket to save artifacts in
++  GOOGLE_CREDENTIALS, json file saved from creating the service account
++  GSTORAGE_DEST_BUCKET, google storage bucket to save artifacts in
 	Suggested environment variables:
-** CIRCLE_TOKEN, generate at:  circleci.com/account/api
-** GITHUB_ORG, name of the github organization
-NEXT_PROJECT, the name of the repository in github that is next in the CI chain
++  CIRCLE_TOKEN, generate at:  circleci.com/account/api
++  GITHUB_ORG, name of the github organization
++  NEXT_PROJECT, the name of the repository in github that is next in the CI chain
 
 The circle job for these projects will deploy all created jars to <bucket>/<app>/<jarfile name>.
 
