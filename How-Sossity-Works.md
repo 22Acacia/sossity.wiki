@@ -32,7 +32,7 @@ There are 4 main resources in Sossity:
 
 Sources are data ingestion points -- currently, only REST endpoints managed by App Engine. Pipelines are Cloud Dataflow jobs. Sinks are Kubernetes images which consume PubSub messages and write to an external source (files, external APIs, or BigQuery). Edges are PubSub queues. 
 
-(workflow on how each resource is built and dependencies here).
+![Graph Resources](https://github.com/22Acacia/sossity/blob/master/doc/resources.png)
 
 Sossity uses [Loom](https://github.com/aysylu/loom) as its graph library. 
 
