@@ -54,23 +54,31 @@ Sossity looks at all `sources`, `sinks`, and `pipelines` and creates a `node` da
 
 ### Create Edges
 
-From the `edges` config file entry, Sossity connects every `node` to its relatives using an `edge` data structure.
+From the `edges` config file entry, Sossity connects every `node` to its relatives using an `edge` data structure. 
 
 ### Annotate Nodes
+
+Sossity then applies all the metadata from the config file to every node and edge -- this includes information like output buckets, executable jars, etc. 
 
 
 ### Calculate Dependencies
 
 Because of the [transitive property](https://en.wikipedia.org/wiki/Transitive_relation), a resource only needs to know its own dependencies, because an in-order traversal of the graph will assure its relatives' dependencies are built as well. 
 
+Each resource has different dependencies -- all resources need at least one PubSub, some have other needs (Subscriptions, Cloud Storage buckets, etc.)
+
 ### Name Resources
 
-Sossity tries to follow a "Convention-over-Configuration"
+Sossity tries to follow a "Convention-over-Configuration" method to name resources. Naming is important, because it allows resources to be easily identifiable and unique. 
+
+Names of nodes and pipelines are determined in the config file. PubSubs are named after their inputs and outputs (e.g., `pipeline1-to-pipeline2`). Error PubSubs are named after their parent (`pipeline1-to-pipeline1-error`). Error sinks are also named after their parent (`pipeline1-error`). 
 
 ### Output Terraform File
 
-A large amount of the Sossity codebase is dedicated to translating the Dependency Graph into a Terraform file. To do this, the metadata for each node and edge is turned into a Terraform resource. For example, a Pipeline creates a Cloud Dataflow job, a Sink is turned into a Kubernetes Container, and a Source is turned into an App Engine Module. 
+A large amount of the Sossity codebase is dedicated to translating the Dependency Graph into a Terraform file. To do this, the metadata for each node and edge is turned into a Terraform resource. For example, a Pipeline creates a Cloud Dataflow job, a Sink is turned into a Kubernetes Container, and a Source is turned into an App Engine Module. See the [Sossity Output](https://github.com/22Acacia/sossity/wiki/Sossity-Output) for more details. 
 
 ## Error Handling 
 
-tbd
+Since every pipelines' errors are output to a queue, you can also write a pipeline jar to read the queue and re-insert the data into the main wokflow. Simply indicate the `:repair-jar` in the config file entry for the `pipeline` and Sossity will attach it with the correct inputs and outputs. 
+
+Error output files can also be read by a Batch Cloud Dataflow job and re0inserted to the main workflow. See this example project (soon) for more details. 
