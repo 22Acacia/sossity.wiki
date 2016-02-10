@@ -22,6 +22,8 @@ Sossity uses [Plumatic Schema](https://github.com/plumatic/schema) to define dat
 
 ## Build Dependency Graph
 
+A [dependency graph](https://en.wikipedia.org/wiki/Dependency_graph) is a collection of nodes and edges describing dependencies between resources and the order they must be built. Unlike other workflow systems, Sossity is not a Directed Acyclic Graph, because error pipelines can return messages to their originator. 
+
 (dependency graph example here)
 
 There are 4 main resources in Sossity:
@@ -45,3 +47,20 @@ The steps that Sossity takes to create an entire Flow:
 1. Using metadata and connectivity, create Terraform resources in `terraform.tf.json` file. 
 
 
+## Create Graph Nodes
+
+Sossity looks at all `sources`, `sinks`, and `pipelines` and creates a `node` data structure for each one. 
+
+## Create Edges
+
+From the `edges` file, 
+
+## Annotate Nodes
+
+### Calculate Dependencies
+
+Because of the [transitive property](https://en.wikipedia.org/wiki/Transitive_relation), a resource only needs to know its own dependencies, because an in-order traversal of the graph will assure its relatives' dependencies are built as well. 
+
+# Error Handling 
+
+tbd
