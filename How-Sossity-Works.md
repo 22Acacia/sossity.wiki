@@ -21,7 +21,7 @@ Sossity uses [Plumatic Schema](https://github.com/plumatic/schema) to define dat
 
 A [dependency graph](https://en.wikipedia.org/wiki/Dependency_graph) is a collection of nodes and edges describing dependencies between resources and the order they must be built. Unlike other workflow systems, Sossity is not a Directed Acyclic Graph, because error pipelines can return messages to their originator. 
 
-(dependency graph example here)
+![Graph Example](https://github.com/22Acacia/sossity/blob/master/doc/graph-output.png)
 
 There are 4 main resources in Sossity:
 
