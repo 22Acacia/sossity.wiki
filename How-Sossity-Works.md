@@ -83,4 +83,4 @@ A large amount of the Sossity codebase is dedicated to translating the Dependenc
 
 Since every pipelines' errors are output to a queue, you can also write a pipeline jar to read the queue and re-insert the data into the main wokflow. Simply indicate the `:repair-jar` in the config file entry for the `pipeline` and Sossity will attach it with the correct inputs and outputs. 
 
-Error output files can also be read by a Batch Cloud Dataflow job and re0inserted to the main workflow. See this example project (soon) for more details. 
+Error output files can also be read by a Batch Cloud Dataflow job and re-inserted to the main workflow. See this example project (soon) for more details. 
