@@ -1,6 +1,6 @@
 # Sossity Terraform Output
 
-Sossity's main purpose is to create a `.tf.json` (Terraform) file of all the necessary cloud resources, *and*, essential, which resources depend on each other. This guarantees that a cluster will always have end-to-end paths when built, and not lose messages. This file is then read by `terraform apply` on the CircleCI node, which uses it to build the resources. 
+Sossity's main purpose is to create a `.tf.json` (Terraform) file of all the necessary cloud resources, *and*, essentially, which resources depend on each other. This guarantees that a cluster will always have end-to-end paths when built, and not lose messages. This file is then read by `terraform apply` on the CircleCI node, which uses it to build the resources. 
 
 Many of these resources are identically named to the `config.clj` items. This document only highlights when the TF representation is significantly different. See [Sossity Config File](https://github.com/22Acacia/sossity/wiki/Sossity-Config-File-Formats).
 
@@ -29,7 +29,7 @@ Full demo file at end.
     "googlebigquery" : {}}}
 ```
 
-Google Cloud credentials and configuration for different resource types. `google` uses the standard Google Terraform module. `googlecli` uses a built module for the `gcloud` CLI command. `googleappengine` uses the App Engine API. `googlebigquery` uses the BigQuery Go library. 
+Google Cloud credentials and configuration for different resource types. `google` uses the standard Google Terraform module. `googlecli` uses a 22acacia built module for the `gcloud` CLI command. `googleappengine` uses the App Engine Go library. `googlebigquery` uses the BigQuery Go library. 
 
 
 ### resources : google_pubsub_topic
@@ -93,7 +93,7 @@ Represents a Docker container in the cluster.
 
 `name`: same as `sink-name`
 
-`resource-version` - hardcoded in config.clj. Increment to force redeploy all Sources. 
+`resource-version` - hardcoded in config.clj. Increment to force redeploy all Sinks. 
 
 `docker-image` - Image in Google Docker repository
 
