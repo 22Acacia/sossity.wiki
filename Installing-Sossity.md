@@ -49,7 +49,10 @@ These apis can be enabled by browsing to the google developer console and going 
 # Deploy
   As mentioned before there are two types of projects in Sossity:  Sossity general that are provided by 22acacia and business domain logic that is provided by the user.  The default of Sossity is to acquire all artifacts from 22acaia that it can.  To that end this documentation will focus on the domain specific projects first and in detail before moving on to the 22acaia projects.  The controller project will be pre-configured to pull from 22acacia locations.  
 
-#Domain Specific Projects:
+##Domain Specific Projects:
+![Domain specifiy projects workflow](https://github.com/22Acacia/sossity/blob/master/doc/pipeline-code-checkin.png)
+[Chart](https://www.lucidchart.com/documents/view/8e58d736-be1c-494e-9287-ff4ed46b9622)
+
 * pipeline projects: these are java and python projects that implement angled-dream and execute as cloud dataflow processes.  These are streaming business logic applications.  The full list of these projects is evolving as the business moves.  They have one required circle environment variable and three suggested ones.  Required environment variable:
  *  GOOGLE_CREDENTIALS, json file saved from creating the service account
  *  GSTORAGE_DEST_BUCKET, google storage bucket to save artifacts in
