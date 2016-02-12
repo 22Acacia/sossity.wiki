@@ -14,5 +14,6 @@ none.    These projects are for learning.
 [Chart](https://www.lucidchart.com/documents/view/2b937304-84b6-411d-a44e-82cec1d0fdfc)
 
   If the user plans to maintain their own copy of the source of these projects and use that version for production, the user takes on a the burden of keeping their copy up to date with 22acacia’s copy.  22acacia does not have the means to maintain any copy of their source.  github.com does make this a straightforward process but it is up to the user to execute it.
+
   If the user plans to use 22acacia owned artifacts then the user need only keep up on changes to each component and chose when to upgrade.  Some artifacts are unversioned, this is mentioned in their description.  This is either due to our expectation that they will be absorbed by another open source project or because the underlying API changes quickly and globally so that a forced update is the best and only functional answer.  For these projects no user work is required as the pipeline controller project will always grab the only available version.
   
