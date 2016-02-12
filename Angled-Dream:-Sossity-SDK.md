@@ -14,6 +14,9 @@ _Taxonomy note: a Pipeline is a series of transformations in a single Cloud Data
 
 Note: all this information applies for both Java and Python -- because the Python example is still run inside the JVM using Jython. 
 
+A Java sample project is here: 
+A Python sample project is here: 
+
 ## Maven Artifact
 
 Angled-Dream is a dependency for all pipelines run on Sossity. 
