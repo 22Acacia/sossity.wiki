@@ -1,5 +1,7 @@
   These projects are core to the open source efforts of 22acacia.  These applications and SDKs are available in both source and binary form under the Apache license.  We recommend that you use 22acacia provided binary artifacts but suggest that you also have backups of production critical artifacts on a separate site.
    If you plan to use 22acaia provided resources for these projects the provided pipeline-controller project is configured to use these and it is not required that the user go through these steps.  If you do chose to build these on your own they should be configured similarly to the Domain Specific Projects.
+
+##Projects
 * Sossity:  the namesake of the project is the pipeline orchestrator.  It converts a DAG of sources, sinks and pipelines into a terraform configuration that describes the entire data processing flow including built in health checks, error processing and all of the business logic.  The current version of this artifact can be downloaded at https://storage.googleapis.com/build-artifacts-public-eu/sossity/sossity-0.1.0-SNAPSHOT-standalone.jar. If you chose to build this yourself, the repository is at github.com/22Acacia/sossity and has a circle.yml file to direct circleci.  It has one required and three suggested environment variables be set in circleci.  Required:
  * GOOGLE_CREDENTIALS, which is the json file saved from the creation of the service account
  * GSTORAGE_DEST_BUCKET, google storage bucket to save artifacts in
