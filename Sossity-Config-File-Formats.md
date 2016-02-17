@@ -119,6 +119,15 @@ Command line options passed to every Angled-Dream/Cloud Dataflow job. Capitaliza
 
 `:stagingLocation` - where intermediate jars and files are stored for every cloud dataflow job. Needs to be in same region as compute nodes. 
 
+### :containers section
+
+`"name"` - container name
+
+`:image` - Docker image path
+
+`:resource-version` hardcoded container version. change this to trigger a resource redeploy in Terraform. 
+
+
 ### :provider section
 
 Provides Google account information. 
@@ -138,6 +147,8 @@ Pipelines are Cloud Dataflow jobs, with one PubSub input and multiple PubSub out
 `:pail` - Google Cloud Storage bucket of compiled jar
 
 `:key` - key to GCS path containing jar file
+
+`:container-deps` - containers this pipeline job can request data from. the container name and IP address are passed to the pipeline via angled-dream on a CLI arg, e.g. `--containerDeps=riid|192.158.30.2,hapi|129.33.2.1`
 
 ### :sources section
 
