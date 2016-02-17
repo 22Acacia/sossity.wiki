@@ -11,6 +11,7 @@ There are several major components:
 1. Containers (microservices), including `responsys-resource`
 
 There are also several cloud platforms:
+
 1. Google Cloud, including Cloud Dataflow (Stream processing), Kubernetes (Docker management), Pubsub (queues), and App Engine (REST Endpoints). 
 1. Github, where business code is stored.
 1. CircleCI, where all Github code is built and then deployed using Sossity and Terraform.
