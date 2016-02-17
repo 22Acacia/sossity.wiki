@@ -14,8 +14,9 @@ _Taxonomy note: a Pipeline is a series of transformations in a single Cloud Data
 
 Note: all this information applies for both Java and Python -- because the Python example is still run inside the JVM using Jython. 
 
-A Java sample project is here: 
-A Python sample project is here: 
+A Java sample project is here: https://github.com/22Acacia/sossity-pipeline-java-sample
+
+A Python sample project is here: https://github.com/22Acacia/sossity-pipeline-python-sample
 
 ## Maven Artifact
 
@@ -87,7 +88,7 @@ It is simple to implement a transformation and build a pipeline:
 
 _Angled-Dream expects Strings (usually JSON) as inputs and outputs._ This is because many tools and APIs could subscribe to a pipeline, and they need a standardized form of communication. A possible future improvement is a schema registry. Data is produced and consumed to PubSub in `Base64` encoding. 
 
-From the CLI, AD expects a single input PubSub, and can handle multiple output PubSubs. This keeps routing logic simple (at the cost of duplicate data  -- this overhead is relatively low). It also enables any other pipelines to subscribe to an existing Pipeline, and trust that it is getting the full data stream. Each Pipeline has a 
+~~From the CLI, AD expects a single input PubSub~~, A pipeline can have multiple inputs (file or streaming) and can handle multiple output PubSubs. This keeps routing logic simple (at the cost of duplicate data  -- this overhead is relatively low). It also enables any other pipelines to subscribe to an existing Pipeline, and trust that it is getting the full data stream. Each Pipeline has a 
 
 A Pipeline can also output to BigQuery. 
 
