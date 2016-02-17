@@ -1,6 +1,8 @@
 ## Sossity Overview
 
-Sossity is a system for composing and collaborating on data pipelines. It is a unified platform composed of several years' worth of Open Source dependency management and automation tools on Google Cloud. 
+Sossity is a system for composing and collaborating on data pipelines. Sossity makes it easy for minimally technical people to do data processing at scale, so they can use familiar tools on their data. 
+
+It is a unified platform composed of several years' worth of Open Source dependency management and automation tools on Google Cloud. 
 
 Read the [Philosophy](https://github.com/22Acacia/sossity/wiki/Philosophy) wiki for the founding philosophy of the project. 
 
