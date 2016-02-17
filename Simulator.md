@@ -16,5 +16,5 @@ The simulator relies on the homoiconic nature of Clojure to make it easy to buil
 1. In the nodes of the graph, the `go-loop` from `core.async` in every process loads the pipeline jars and execution class form the config file into a JVM thread
 1. `pub`s and `sub`s from `core.async` channels are created on the edges of the graph.
 1. At every `Source`, a process loads the .json file indicated in the config file and writes the data to a `pub`.
-1. Data is passed through channels and processes until it is output to the filesystem for every `Sink`.
+1. Data is passed through channels and processes, transformed until it is output to the filesystem in the `test-output` directory for every `Sink`.
 
