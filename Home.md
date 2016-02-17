@@ -21,3 +21,4 @@ There are also several cloud platforms:
 
 [Chart Link](https://www.lucidchart.com/invitations/accept/3b6fc594-db03-436f-bed5-1fe85e1ef320)
 
+![Overview Workflow](https://github.com/22Acacia/sossity/blob/master/doc/sossity-overview.png)
