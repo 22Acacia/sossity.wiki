@@ -40,6 +40,7 @@ Note: there is a bug in the Cloud Dataflow SDK that doesn't allow us to use `buc
              :workerMachineType "n1-standard-1"   :stagingLocation "gs://hx-test/staging-eu"}
  :provider  {:credentials "${file(\"/home/ubuntu/demo-config/account.json\")}"
              :project "hx-test"}
+ :containers {"riid" {:image "gcr.io/hx-trial/responsys-resource:latest" :resource-version "v4"} }
  :pipelines {"testpipeline"
              {:transform-jar "identitypipeline-0.1-ALPHA.jar"
               :pail "build-artifacts-public-eu"
