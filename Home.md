@@ -2,6 +2,8 @@
 
 Sossity is a system for composing and collaborating on data pipelines. It is a unified platform composed of several years' worth of Open Source dependency management and automation tools on Google Cloud. 
 
+Read the Philosophy wiki for the founding philosophy of the project. 
+
 There are several major components: 
 
 1. angled-dream, a simplified Cloud Dataflow SDK for building Pipelines
