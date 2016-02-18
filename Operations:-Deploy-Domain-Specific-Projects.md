@@ -4,7 +4,7 @@
 ![Domain specifiy projects workflow](https://github.com/22Acacia/sossity/blob/master/doc/pipeline-code-check-in.png)
 [Chart](https://www.lucidchart.com/documents/view/8e58d736-be1c-494e-9287-ff4ed46b9622)
 
-* pipeline projects: these are java and python projects that implement angled-dream and execute as cloud dataflow processes.  These are streaming business logic applications.  The full list of these projects is evolving as the business moves.  They have one required circle environment variable and three suggested ones.  Required environment variable:
+* pipeline projects: these are java and python projects that implement angled-dream and execute as cloud dataflow processes.  These are streaming business logic applications.  The full list of these projects is evolving as the business moves.  They have two required circle environment variables and three suggested ones.  Required environment variables:
  *  GOOGLE_CREDENTIALS, json file saved from creating the service account
  *  GSTORAGE_DEST_BUCKET, google storage bucket to save artifacts in
 
