@@ -5,7 +5,7 @@
 Sinking to BigQuery is rather simple: 
 
 1. Define a schema in a .json file
-1. Declare this in the config file
+1. Declare the sink in the config file
 1. Make sure your pipeline code creates the correct JSON output
 
 ## BigQuery Schema
