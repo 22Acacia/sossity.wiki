@@ -168,6 +168,8 @@ Sinks are at the tail of a Pipeline flow -- usually powered by a program on a Ku
 
 `:type` - sink type. Can only be `gcs` (Google Cloud Storage) or `bq` (BigQuery) currently. 
 
+`:replicas` - number of workers to read from 1 pubsub
+
 `:bucket` - Google Cloud Storage bucket to output JSON to. 
 
 `:bigQueryDataset` - BigQuery Dataset destination
